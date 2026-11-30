@@ -1,4 +1,4 @@
-package org.chemthunder.yggdrasil.core.client.feature;
+package org.chemthunder.yggdrasil.core.client.render.feature;
 
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.render.OverlayTexture;

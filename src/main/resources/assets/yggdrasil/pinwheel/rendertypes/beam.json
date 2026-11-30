@@ -1,0 +1,29 @@
+{
+    "format": "POSITION_COLOR_TEX_LIGHTMAP",
+    "mode": "QUADS",
+    "bufferSize": "TRANSIENT",
+    "sort": true,
+    "affectsCrumbling": false,
+    "outline": false,
+    "layers": [
+        {
+            "type": "veil:shader",
+            "name": "yggdrasil:beam"
+        },
+        {
+            "type": "minecraft:texture",
+            "texture": "%1$s",
+            "blur": false,
+            "mipmap": false
+        },
+        {
+            "type": "minecraft:transparency",
+            "mode": "translucent"
+        },
+        {
+            "type": "minecraft:write_mask",
+            "color": true,
+            "depth": false
+        }
+    ]
+}

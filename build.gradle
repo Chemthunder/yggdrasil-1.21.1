@@ -11,7 +11,7 @@ loom {
 }
 
 repositories {
-// Modrinth
+    // Modrinth
     exclusiveContent {
         forRepository {
             maven {
@@ -63,14 +63,23 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
     // primary libs
+    modCompileOnly "maven.modrinth:iris:${project.iris_version}"
+    modImplementation include("foundry.veil:veil-fabric-${project.minecraft_version}:${project.veil_version}") {
+        exclude group: "maven.modrinth"
+        exclude group: "me.fallenbreath"
+    }
+
     modImplementation "maven.modrinth:acornlib:${project.acornlib_version}"
     modImplementation include("maven.modrinth:nitrogen_rbn:${project.nitrogen_version}")
+
     modApi ("com.terraformersmc:modmenu:${project.modmenu_version}")
     modImplementation ("maven.modrinth:midnightlib:${project.midnightlib_version}")
 
     modImplementation include("org.ladysnake.cardinal-components-api:cardinal-components-base:${project.cca_version}")
     modImplementation include("org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}")
     modImplementation include("org.ladysnake.cardinal-components-api:cardinal-components-world:${project.cca_version}")
+
+    modCompileOnly files("libs/collision-point-8.5.jar")
 
     // dependencies
     include(implementation(annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-fabric:${project.mixinsquared_version}")))

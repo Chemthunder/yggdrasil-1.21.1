@@ -1,59 +1,53 @@
 {
-  "schemaVersion": 1,
-
-  "id": "yggdrasil",
-
-  "version": "${version}",
-
-  "name": "Yggdrasil",
-  "description": "",
-  "authors": [
-    "Chemthunder"
-  ],
-
-  "license": "ARR",
-
-  "icon": "assets/yggdrasil/icon.png",
-
-  "environment": "*",
-
-  "entrypoints": {
-    "main": [
-      "org.chemthunder.yggdrasil.core.Yggdrasil"
+    "schemaVersion": 1,
+    "id": "yggdrasil",
+    "version": "${version}",
+    "name": "Yggdrasil",
+    "description": "",
+    "authors": [
+        "Chemthunder"
     ],
-    "client": [
-      "org.chemthunder.yggdrasil.core.YggdrasilClient"
+    "contributors": [
+        "AcoYT",
+        "ShivAngel"
     ],
-
-    "fabric-datagen": [
-      "org.chemthunder.yggdrasil.datagen.YggdrasilDataGenerator"
+    "license": "ARR",
+    "icon": "assets/yggdrasil/icon.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "org.chemthunder.yggdrasil.core.Yggdrasil"
+        ],
+        "client": [
+            "org.chemthunder.yggdrasil.core.YggdrasilClient"
+        ],
+        "fabric-datagen": [
+            "org.chemthunder.yggdrasil.datagen.YggdrasilDataGenerator"
+        ],
+        "cardinal-components": [
+            "org.chemthunder.yggdrasil.core.cca.YggdrasilCCA"
+        ]
+    },
+    "accessWidener": "yggdrasil.accesswidener",
+    "mixins": [
+        "yggdrasil.mixins.json"
     ],
+    "depends": {
+        "fabricloader": ">=0.15.11",
+        "minecraft": "~1.21.1",
+        "java": ">=21",
+        "fabric-api": "*"
+    },
+    "custom": {
+        "cardinal-components": [
+            "yggdrasil:enclosed",
+            "yggdrasil:intoxicated",
+            "yggdrasil:sylvaticus",
+            "yggdrasil:trusted",
 
-    "cardinal-components": [
-      "org.chemthunder.yggdrasil.core.cca.YggdrasilCCA"
-    ]
-  },
-
-  "accessWidener": "yggdrasil.accesswidener",
-  "mixins": [
-    "yggdrasil.mixins.json"
-  ],
-
-  "depends": {
-    "fabricloader": ">=0.15.11",
-    "minecraft": "~1.21.1",
-    "java": ">=21",
-    "fabric-api": "*"
-  },
-
-  "custom": {
-    "cardinal-components": [
-      "yggdrasil:world",
-      "yggdrasil:enclosed",
-      "yggdrasil:trusted",
-      "yggdrasil:intoxicated",
-      "yggdrasil:sylvaticus",
-      "yggdrasil:taproot"
-    ]
-  }
+            "yggdrasil:sapling",
+            "yggdrasil:taproot",
+            "yggdrasil:world"
+        ]
+    }
 }

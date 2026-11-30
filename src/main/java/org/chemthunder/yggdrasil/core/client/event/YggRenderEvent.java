@@ -24,10 +24,10 @@ public class YggRenderEvent implements WorldRenderEvents.Last {
     public void onLast(WorldRenderContext worldRenderContext) {
         MatrixStack matrixStack = worldRenderContext.matrixStack();
         VertexConsumerProvider consumers = worldRenderContext.consumers();
-        YggdrasilComponent w = YggdrasilComponent.KEY.get(MinecraftClient.getInstance().world);
-        Vec3d pos = w.getPos();
+        YggdrasilComponent component = YggdrasilComponent.KEY.get(MinecraftClient.getInstance().world);
+        Vec3d pos = component.getPos();
 
-        if (matrixStack != null && w.isPlaced()) {
+        if (matrixStack != null && component.isPlaced()) {
             float x = (float) (pos.x - worldRenderContext.camera().getPos().x);
             float y = (float) (pos.y - worldRenderContext.camera().getPos().y);
             float z = (float) (pos.z - worldRenderContext.camera().getPos().z);
@@ -51,7 +51,7 @@ public class YggRenderEvent implements WorldRenderEvents.Last {
                         0,
                         6,
                         6,
-                        (w.getAge() + delta) / 4
+                        (component.getAge() + delta) / 4
                 );
 
                 matrixStack.pop();
@@ -132,9 +132,9 @@ public class YggRenderEvent implements WorldRenderEvents.Last {
                         0,
                         0,
                         0,
-                        w.getRadius(),
-                        new Vec2f((w.getAge() + delta) / rotDivisor, 0),
-                        32
+                        component.getRadius(),
+                        new Vec2f((component.getAge() + delta) / rotDivisor, 0),
+                        32, 0xFFFFFFFF
                 );
 
                 matrixStack.pop();

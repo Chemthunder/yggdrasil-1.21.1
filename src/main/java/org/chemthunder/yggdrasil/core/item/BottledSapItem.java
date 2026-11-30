@@ -41,13 +41,13 @@ public class BottledSapItem extends Item implements ModelVaryingItem {
     }
 
     public boolean onClicked(ItemStack stack, ItemStack otherStack, Slot slot, ClickType clickType, PlayerEntity player, StackReference cursorStackReference) {
-        if (!stack.contains(YggComponentTypes.TOX_EFFECT)) {
+        if (!stack.contains(YggComponentTypes.TOXICATION_EFFECT)) {
             if (clickType == ClickType.RIGHT) {
                 if (ToxicationEffectResourceReloadListener.findEffectFromItemStack(otherStack.getItem()) != null) {
                     ToxicationEffect effect = ToxicationEffectResourceReloadListener.findEffectFromItemStack(otherStack.getItem());
                     otherStack.decrement(1);
 
-                    stack.set(YggComponentTypes.TOX_EFFECT, effect);
+                    stack.set(YggComponentTypes.TOXICATION_EFFECT, effect);
 
                     if (player.getWorld().isClient()) {
                         player.playSoundToPlayer(
@@ -66,8 +66,8 @@ public class BottledSapItem extends Item implements ModelVaryingItem {
     }
 
     public ItemStack finishUsing(ItemStack stack, World world, LivingEntity user) {
-        if (stack.contains(YggComponentTypes.TOX_EFFECT)) {
-            ToxicationEffect effect = stack.get(YggComponentTypes.TOX_EFFECT);
+        if (stack.contains(YggComponentTypes.TOXICATION_EFFECT)) {
+            ToxicationEffect effect = stack.get(YggComponentTypes.TOXICATION_EFFECT);
 
             if (effect != null) {
                 if (user instanceof PlayerEntity player) {
@@ -81,6 +81,7 @@ public class BottledSapItem extends Item implements ModelVaryingItem {
                 }
             }
         }
+
         user.setStackInHand(user.getActiveHand(), new ItemStack(Items.GLASS_BOTTLE));
         return super.finishUsing(stack, world, user);
     }
@@ -90,8 +91,8 @@ public class BottledSapItem extends Item implements ModelVaryingItem {
     }
 
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-        if (stack.contains(YggComponentTypes.TOX_EFFECT)) {
-            ToxicationEffect effect = stack.get(YggComponentTypes.TOX_EFFECT);
+        if (stack.contains(YggComponentTypes.TOXICATION_EFFECT)) {
+            ToxicationEffect effect = stack.get(YggComponentTypes.TOXICATION_EFFECT);
 
             if (effect != null) {
                 tooltip.add(Text.literal(effect.source().getName().getString()).withColor(effect.color()).append(Text.literal(" Mixture").formatted(Formatting.DARK_GRAY)));
@@ -118,8 +119,8 @@ public class BottledSapItem extends Item implements ModelVaryingItem {
     }
 
     public Text getName(ItemStack stack) {
-        if (stack.contains(YggComponentTypes.TOX_EFFECT)) {
-            ToxicationEffect effect = stack.get(YggComponentTypes.TOX_EFFECT);
+        if (stack.contains(YggComponentTypes.TOXICATION_EFFECT)) {
+            ToxicationEffect effect = stack.get(YggComponentTypes.TOXICATION_EFFECT);
 
             if (effect != null) {
                 return Text.literal("Sap Mixture").withColor(effect.color());
@@ -131,14 +132,11 @@ public class BottledSapItem extends Item implements ModelVaryingItem {
         }
     }
 
-    public Identifier getModel(ModelTransformationMode modelTransformationMode, ItemStack itemStack, @Nullable LivingEntity livingEntity) {
-        if (itemStack.contains(YggComponentTypes.TOX_EFFECT)) {
-            ToxicationEffect effect = itemStack.get(YggComponentTypes.TOX_EFFECT);
-
-            if (effect != null) {
-                return Yggdrasil.id("sap_mixture");
-            }
+    public Identifier getModel(ModelTransformationMode mode, ItemStack stack, @Nullable LivingEntity living) {
+        if (stack.contains(YggComponentTypes.TOXICATION_EFFECT)) {
+            return Yggdrasil.id("sap_mixture");
         }
+
         return Yggdrasil.id("bottled_sap");
     }
 

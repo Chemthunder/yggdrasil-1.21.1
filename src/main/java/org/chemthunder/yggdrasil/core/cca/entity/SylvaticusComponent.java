@@ -61,7 +61,7 @@ public class SylvaticusComponent implements AutoSyncedComponent, CommonTickingCo
                 Random random = new Random();
 
                 world.addParticle(
-                        YggParticleTypes.SYLV_DASH,
+                        YggParticleTypes.SYLVATICUS_DASH,
                         player.getX() + random.nextFloat(-0.5F, 0.5F),
                         player.getY() + random.nextFloat(0.0F, 1.0F),
                         player.getZ() + random.nextFloat(-0.5F, 0.5F),

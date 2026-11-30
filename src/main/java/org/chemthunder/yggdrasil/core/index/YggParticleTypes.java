@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.minecraft.client.particle.EndRodParticle;
 import net.minecraft.particle.SimpleParticleType;
 import org.chemthunder.yggdrasil.core.Yggdrasil;
-import org.chemthunder.yggdrasil.core.client.particle.SylvDashParticle;
+import org.chemthunder.yggdrasil.core.client.particle.SylvaticusDashParticle;
 import org.chemthunder.yggdrasil.core.client.particle.TaprootEmitParticle;
 
 /**
@@ -17,8 +17,8 @@ public interface YggParticleTypes {
 
     SimpleParticleType CONSUME = rant.register("consume", FabricParticleTypes.simple());
 
-    SimpleParticleType SYLV_DASH = rant.register("sylv_dash", FabricParticleTypes.simple(true));
-    SimpleParticleType SYLV_BLOCK = rant.register("sylv_block", FabricParticleTypes.simple(true));
+    SimpleParticleType SYLVATICUS_DASH = rant.register("sylvaticus_dash", FabricParticleTypes.simple(true));
+    SimpleParticleType SYLVATICUS_BLOCK = rant.register("sylvaticus_block", FabricParticleTypes.simple(true));
 
     SimpleParticleType TAPROOT_EMIT = rant.register("taproot_emit", FabricParticleTypes.simple(true));
 
@@ -27,8 +27,8 @@ public interface YggParticleTypes {
     static void clientInit() {
         ParticleFactoryRegistry.getInstance().register(CONSUME, EndRodParticle.Factory::new);
 
-        ParticleFactoryRegistry.getInstance().register(SYLV_DASH, SylvDashParticle.Factory::new);
-        ParticleFactoryRegistry.getInstance().register(SYLV_BLOCK, SylvDashParticle.Factory::new);
+        ParticleFactoryRegistry.getInstance().register(SYLVATICUS_DASH, SylvaticusDashParticle.Factory::new);
+        ParticleFactoryRegistry.getInstance().register(SYLVATICUS_BLOCK, SylvaticusDashParticle.Factory::new);
 
         ParticleFactoryRegistry.getInstance().register(TAPROOT_EMIT, TaprootEmitParticle.Factory::new);
     }

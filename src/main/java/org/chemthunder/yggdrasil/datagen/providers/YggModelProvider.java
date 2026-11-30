@@ -15,20 +15,21 @@ public class YggModelProvider extends FabricModelProvider {
         super(output);
     }
 
-    public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
-        blockStateModelGenerator.registerSimpleState(YggBlocks.TAPROOT);
+    public void generateBlockStateModels(BlockStateModelGenerator generator) {
+        generator.registerSimpleState(YggBlocks.TAPROOT);
+        generator.registerFlowerPotPlant(YggBlocks.YGGDRASIL_SAPLING, YggBlocks.POTTED_YGGDRASIL_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
     }
 
-    public void generateItemModels(ItemModelGenerator itemModelGenerator) {
-        itemModelGenerator.register(YggItems.BOTTLED_SAP, Models.GENERATED);
+    public void generateItemModels(ItemModelGenerator generator) {
+        generator.register(YggItems.BOTTLED_SAP, Models.GENERATED);
 
         Models.GENERATED.upload(
                 Yggdrasil.id("item/sap_mixture"),
                 TextureMap.layer0(Yggdrasil.id("item/sap_mixture"))
                         .register(TextureKey.LAYER1, Yggdrasil.id("item/sap_mixture_overlay")),
-                itemModelGenerator.writer
+                generator.writer
         );
 
-        itemModelGenerator.register(YggItems.SYLVATICUS, Models.HANDHELD);
+        generator.register(YggItems.SYLVATICUS, Models.HANDHELD);
     }
 }

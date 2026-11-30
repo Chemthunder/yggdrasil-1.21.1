@@ -3,6 +3,7 @@ package org.chemthunder.yggdrasil.datagen.providers;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.registry.RegistryWrapper;
+import org.chemthunder.yggdrasil.core.index.YggBlocks;
 import org.chemthunder.yggdrasil.core.index.YggItems;
 
 import java.util.concurrent.CompletableFuture;
@@ -15,9 +16,10 @@ public class YggLanguageProvider extends FabricLanguageProvider {
         super(dataOutput, registryLookup);
     }
 
-    public void generateTranslations(RegistryWrapper.WrapperLookup wrapperLookup, TranslationBuilder translationBuilder) {
-        translationBuilder.add(YggItems.BOTTLED_SAP, "Bottle of Sap");
+    public void generateTranslations(RegistryWrapper.WrapperLookup registries, TranslationBuilder builder) {
+        YggItems.rant.registerLang(registries, builder);
+        YggBlocks.rant.registerLang(registries, builder);
 
-        translationBuilder.add("itemGroup.yggdrasil", "Yggdrasil");
+        builder.add("itemGroup.yggdrasil", "Yggdrasil");
     }
 }

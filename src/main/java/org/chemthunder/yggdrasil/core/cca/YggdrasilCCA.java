@@ -1,10 +1,12 @@
 package org.chemthunder.yggdrasil.core.cca;
 
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.world.World;
 import org.chemthunder.yggdrasil.core.cca.entity.BoxComponent;
 import org.chemthunder.yggdrasil.core.cca.entity.IntoxicatedComponent;
 import org.chemthunder.yggdrasil.core.cca.entity.SylvaticusComponent;
 import org.chemthunder.yggdrasil.core.cca.entity.TrustedComponent;
+import org.chemthunder.yggdrasil.core.cca.world.SaplingComponent;
 import org.chemthunder.yggdrasil.core.cca.world.TaprootComponent;
 import org.chemthunder.yggdrasil.core.cca.world.YggdrasilComponent;
 import org.ladysnake.cca.api.v3.entity.EntityComponentFactoryRegistry;
@@ -23,6 +25,11 @@ public class YggdrasilCCA implements WorldComponentInitializer, EntityComponentI
         module.register(
                 TaprootComponent.KEY,
                 TaprootComponent::new
+        );
+
+        module.register(
+                SaplingComponent.KEY,
+                SaplingComponent::new
         );
     }
 

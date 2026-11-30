@@ -24,8 +24,14 @@ public abstract class MinecraftClientMixin {
 
     @Shadow @Final public GameOptions options;
 
-    @WrapOperation(method = "handleInputEvents", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/MinecraftClient;handleBlockBreaking(Z)V"))
-    private void ygg$dash(MinecraftClient instance, boolean breaking, Operation<Void> original) {
+    @WrapOperation(
+            method = "handleInputEvents",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/MinecraftClient;handleBlockBreaking(Z)V"
+            )
+    )
+    private void yggdrasil$sylvaticusDash(MinecraftClient instance, boolean breaking, Operation<Void> original) {
         PlayerEntity player = this.player;
 
         if (player != null) {
@@ -34,10 +40,12 @@ public abstract class MinecraftClientMixin {
                     if (sylvaticusItem.canDash(player)) {
                         ClientPlayNetworking.send(new SylvaticusDashPayload());
                         sylvaticusItem.clientOnUse(player.getOffHandStack(), player);
+                        return;
                     }
                 }
             }
         }
+
         original.call(instance, breaking);
     }
 }

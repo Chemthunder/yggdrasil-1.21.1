@@ -1,21 +1,27 @@
 {
-  "required": true,
-  "package": "org.chemthunder.yggdrasil.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "mixins": [
-    "InGameHudMixin",
-    "ItemMixin",
-    "LivingEntityMixin",
-    "MobEntityMixin"
-  ],
-  "injectors": {
-    "defaultRequire": 1
-  },
-  "overwrites": {
-    "requireAnnotations": true
-  },
-  "client": [
-    "client.MinecraftClientMixin",
-    "client.PlayerEntityRendererMixin"
-  ]
+    "required": true,
+    "package": "org.chemthunder.yggdrasil.mixin",
+    "plugin": "org.chemthunder.yggdrasil.core.util.YggMixinPlugin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "BeaconBlockEntityMixin",
+        "EntityMixin",
+        "ItemMixin",
+        "LivingEntityMixin",
+        "MobEntityMixin",
+        "access.BeaconBlockEntityAccessor"
+    ],
+    "client": [
+        "client.BeaconBlockEntityRendererMixin",
+        "client.GameRendererMixin",
+        "client.InGameHudMixin",
+        "client.MinecraftClientMixin",
+        "client.PlayerEntityRendererMixin",
+        "client.ShaderProgramMixin",
+        "client.WorldRendererMixin",
+        "compat.collisionpoint.KeyPressEventMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
 }

@@ -3,7 +3,6 @@ package org.chemthunder.yggdrasil.core.item;
 import com.nitron.nitrogen.util.interfaces.ColorableItem;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.render.entity.model.BipedEntityModel;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -29,8 +28,10 @@ public class SylvaticusItem extends Item implements ColorableItem {
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         if (!user.getItemCooldownManager().isCoolingDown(this)) {
             user.setCurrentHand(hand);
+            return super.use(world, user, hand);
         }
-        return super.use(world, user, hand);
+
+        return TypedActionResult.fail(user.getStackInHand(hand));
     }
 
     public boolean canDash(PlayerEntity user) {
@@ -50,7 +51,7 @@ public class SylvaticusItem extends Item implements ColorableItem {
 
         if (world instanceof ServerWorld serverWorld) {
             serverWorld.spawnParticles(
-                    YggParticleTypes.SYLV_BLOCK,
+                    YggParticleTypes.SYLVATICUS_BLOCK,
                     pPos.getX(),
                     pPos.getY() + 0.5F,
                     pPos.getZ(),
@@ -73,13 +74,6 @@ public class SylvaticusItem extends Item implements ColorableItem {
                 component.setDashTicks(0);
             }
         }
-    }
-
-    public BipedEntityModel.ArmPose getArmPose(ItemStack stack, PlayerEntity player) {
-        if (player.isUsingItem()) {
-            return BipedEntityModel.ArmPose.BLOCK;
-        }
-        return BipedEntityModel.ArmPose.ITEM;
     }
 
     public Text getName(ItemStack stack) {

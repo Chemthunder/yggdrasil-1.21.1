@@ -1,5 +1,6 @@
 package org.chemthunder.yggdrasil.core.command;
 
+import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -20,52 +21,75 @@ import static net.minecraft.server.command.CommandManager.literal;
  * @author Chemthunder
  */
 public class YCommand implements CommandRegistrationCallback {
-    public void register(CommandDispatcher<ServerCommandSource> commandDispatcher, CommandRegistryAccess commandRegistryAccess, CommandManager.RegistrationEnvironment registrationEnvironment) {
-        commandDispatcher.register(literal("yggdrasil").requires(YCommand::isViable)
+    public void register(CommandDispatcher<ServerCommandSource> dispatcher, CommandRegistryAccess commandRegistryAccess, CommandManager.RegistrationEnvironment registrationEnvironment) {
+        dispatcher.register(literal("yggdrasil").requires(YCommand::isViable)
                 .then(literal("entity")
-                        .then(literal("setPos").then(argument("pos", BlockPosArgumentType.blockPos()).executes(context -> {
-                            BlockPos pos = BlockPosArgumentType.getBlockPos(context, "pos");
+                        .then(literal("setPos")
+                                .then(argument("pos", BlockPosArgumentType.blockPos())
+                                        .executes(context -> {
+                                            BlockPos pos = BlockPosArgumentType.getBlockPos(context, "pos");
+                                            YggdrasilComponent.KEY.get(context.getSource().getWorld()).setPos(pos.toCenterPos());
 
-                            YggdrasilComponent.KEY.get(context.getSource().getWorld()).setPos(pos.toCenterPos());
-                            return 1;
-                        })))
-                        .then(literal("reset").executes(context -> {
-                            YggdrasilComponent w = YggdrasilComponent.KEY.get(context.getSource().getWorld());
-                            w.reset(false);
-                            return 1;
-                        }).then(literal("skipAnim").executes(context -> {
-                            YggdrasilComponent w = YggdrasilComponent.KEY.get(context.getSource().getWorld());
-                            w.reset(true);
-                            return 1;
-                        })))
+                                            return Command.SINGLE_SUCCESS;
+                                        })
+                                )
+                        ).then(literal("reset")
+                                .then(literal("skipAnim")
+                                        .executes(context -> {
+                                            YggdrasilComponent.KEY.get(context.getSource().getWorld()).reset(true);
+                                            return Command.SINGLE_SUCCESS;
+                                        })
+                                ).executes(context -> {
+                                    YggdrasilComponent.KEY.get(context.getSource().getWorld()).reset(false);
+                                    return Command.SINGLE_SUCCESS;
+                                })
+                        ).then(literal("toggleState")
+                                .then(argument("state", BoolArgumentType.bool())
+                                        .executes(context -> {
+                                            boolean value = BoolArgumentType.getBool(context, "state");
+                                            YggdrasilComponent.KEY.get(context.getSource().getWorld()).setPlaced(value);
 
-                        .then(literal("toggleState").then(argument("state", BoolArgumentType.bool()).executes(context -> {
-                            YggdrasilComponent w = YggdrasilComponent.KEY.get(context.getSource().getWorld());
-                            w.setPlaced(BoolArgumentType.getBool(context, "state"));
-                            return 1;
-                        })))
-                )
+                                            return Command.SINGLE_SUCCESS;
+                                        })
+                                )
+                        )
+                ).then(literal("flags")
+                        .then(literal("player:trusted")
+                                .then(argument("target", EntityArgumentType.player())
+                                        .then(argument("state", BoolArgumentType.bool())
+                                                .executes(context -> {
+                                                    PlayerEntity target = EntityArgumentType.getPlayer(context, "target");
+                                                    boolean value = BoolArgumentType.getBool(context, "state");
 
-                .then(literal("flags")
-                        .then(literal("player:trusted").then(argument("target", EntityArgumentType.player()).then(argument("state", BoolArgumentType.bool()).executes(context -> {
-                            PlayerEntity target = EntityArgumentType.getPlayer(context, "target");
-                            TrustedComponent t = TrustedComponent.KEY.get(target);
+                                                    TrustedComponent.KEY.get(target).setTrusted(value);
 
-                            t.setTrusted(BoolArgumentType.getBool(context, "state"));
-                            return 1;
-                        }))))
-                        .then(literal("player:showhalo").then(argument("target", EntityArgumentType.player()).then(argument("state", BoolArgumentType.bool()).executes(context -> {
-                            PlayerEntity target = EntityArgumentType.getPlayer(context, "target");
-                            TrustedComponent t = TrustedComponent.KEY.get(target);
+                                                    return Command.SINGLE_SUCCESS;
+                                                })
+                                        )
+                                )
+                        ).then(literal("player:showhalo")
+                                .then(argument("target", EntityArgumentType.player())
+                                        .then(argument("state", BoolArgumentType.bool())
+                                                .executes(context -> {
+                                                    PlayerEntity target = EntityArgumentType.getPlayer(context, "target");
+                                                    boolean value = BoolArgumentType.getBool(context, "state");
 
-                            t.setShowHalo(BoolArgumentType.getBool(context, "state"));
-                            return 1;
-                        }))))
-                        .then(literal("world:burning").then(argument("state", BoolArgumentType.bool()).executes(context -> {
-                            YggdrasilComponent w = YggdrasilComponent.KEY.get(context.getSource().getWorld());
-                            w.setBurning(BoolArgumentType.getBool(context, "state"));
-                            return 1;
-                        })))
+                                                    TrustedComponent.KEY.get(target).setShowHalo(value);
+
+                                                    return Command.SINGLE_SUCCESS;
+                                                })
+                                        )
+                                )
+                        ).then(literal("world:burning")
+                                .then(argument("state", BoolArgumentType.bool())
+                                        .executes(context -> {
+                                            boolean value = BoolArgumentType.getBool(context, "state");
+                                            YggdrasilComponent.KEY.get(context.getSource().getWorld()).setBurning(value);
+
+                                            return Command.SINGLE_SUCCESS;
+                                        })
+                                )
+                        )
                 )
         );
     }
@@ -74,6 +98,7 @@ public class YCommand implements CommandRegistrationCallback {
         if (source.getPlayer() != null) {
             return TrustedComponent.KEY.get(source.getPlayer()).isTrusted() || source.hasPermissionLevel(2);
         }
+
         return false;
     }
 }

@@ -11,11 +11,7 @@ import org.chemthunder.yggdrasil.core.Yggdrasil;
 public interface YggComponentTypes {
     DataComponentTypeRegistrant rant = new DataComponentTypeRegistrant(Yggdrasil.MOD_ID);
 
-    ComponentType<ToxicationEffect> TOX_EFFECT = rant.register(
-            "toxication_effect",
-            ToxicationEffect.CODEC,
-            ToxicationEffect.PACKET_CODEC
-    );
+    ComponentType<ToxicationEffect> TOXICATION_EFFECT = rant.register("toxication_effect", ToxicationEffect.CODEC, ToxicationEffect.PACKET_CODEC);
 
     static void init() {}
 }

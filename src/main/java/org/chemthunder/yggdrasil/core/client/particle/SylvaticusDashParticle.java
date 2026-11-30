@@ -7,8 +7,8 @@ import net.minecraft.particle.SimpleParticleType;
 /**
  * @author Chemthunder
  */
-public class SylvDashParticle extends AnimatedParticle {
-    public SylvDashParticle(ClientWorld world, double x, double y, double z, double velocityX, double velocityY, double velocityZ, SpriteProvider spriteProvider) {
+public class SylvaticusDashParticle extends AnimatedParticle {
+    public SylvaticusDashParticle(ClientWorld world, double x, double y, double z, double velocityX, double velocityY, double velocityZ, SpriteProvider spriteProvider) {
         super(world, x, y, z, spriteProvider, 0.01F);
 
         this.velocityX = velocityX;
@@ -55,7 +55,7 @@ public class SylvDashParticle extends AnimatedParticle {
         }
 
         public Particle createParticle(SimpleParticleType parameters, ClientWorld clientWorld, double x, double y, double z, double velocityX, double velocityY, double velocityZ) {
-            return new SylvDashParticle(clientWorld, x, y, z, velocityX, velocityY, velocityZ, spriteProvider);
+            return new SylvaticusDashParticle(clientWorld, x, y, z, velocityX, velocityY, velocityZ, spriteProvider);
         }
     }
 }

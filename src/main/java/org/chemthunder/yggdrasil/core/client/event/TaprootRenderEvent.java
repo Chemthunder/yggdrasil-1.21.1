@@ -58,7 +58,7 @@ public class TaprootRenderEvent implements WorldRenderEvents.Last {
                         z,
                         75,
                         new Vec2f(sin, (YggdrasilClient.GLOBAL_AGE + delta) / 4),
-                        32
+                        32, 0xFFFFFFFF
                 );
 
                 matrixStack.pop();

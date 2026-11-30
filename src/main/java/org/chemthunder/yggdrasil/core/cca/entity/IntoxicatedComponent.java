@@ -54,13 +54,9 @@ public class IntoxicatedComponent implements AutoSyncedComponent, CommonTickingC
                 if (player.getWorld() instanceof ServerWorld serverWorld) {
                     serverWorld.spawnParticles(
                             YggParticleTypes.CONSUME,
-                            player.getX(),
-                            player.getY() + 1.0F,
-                            player.getZ(),
+                            player.getX(), player.getY() + 1.0F, player.getZ(),
                             2,
-                            0.2F,
-                            0.5F,
-                            0.2F,
+                            0.2F, 0.5F, 0.2F,
                             0.03F
                     );
                 }

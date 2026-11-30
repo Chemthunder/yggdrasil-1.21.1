@@ -15,7 +15,7 @@ public abstract class MobEntityMixin {
     @Shadow private @Nullable LivingEntity target;
 
     @WrapMethod(method = "getTarget")
-    private LivingEntity a(Operation<LivingEntity> original) {
+    private LivingEntity yggdrasil$dontTargetPlayers(Operation<LivingEntity> original) {
         if (BoxComponent.KEY.get(this).isInBox()) {
             if (this.target instanceof PlayerEntity) {
                 return null;
@@ -23,11 +23,12 @@ public abstract class MobEntityMixin {
                 return original.call();
             }
         }
+
         return original.call();
     }
 
     @WrapMethod(method = "getTargetInBrain")
-    private LivingEntity b(Operation<LivingEntity> original) {
+    private LivingEntity yggdrasil$dontTargetPlayers2(Operation<LivingEntity> original) {
         if (BoxComponent.KEY.get(this).isInBox()) {
             if (this.target instanceof PlayerEntity) {
                 return null;
@@ -35,6 +36,7 @@ public abstract class MobEntityMixin {
                 return original.call();
             }
         }
+
         return original.call();
     }
 }

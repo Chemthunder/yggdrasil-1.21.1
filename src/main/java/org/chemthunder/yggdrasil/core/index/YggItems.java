@@ -14,13 +14,11 @@ public interface YggItems {
     ItemRegistrant rant = new ItemRegistrant(Yggdrasil.MOD_ID);
 
     Item BOTTLED_SAP = rant.register("bottled_sap", BottledSapItem::new, new Item.Settings()
-            .maxCount(1)
             .food(new FoodComponent.Builder().alwaysEdible().build())
-    );
+            .maxCount(1));
 
     Item SYLVATICUS = rant.register("sylvaticus", SylvaticusItem::new, new Item.Settings()
-            .maxCount(1)
-    );
+            .maxCount(1));
 
     static void init() {}
 }

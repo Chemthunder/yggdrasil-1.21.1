@@ -3,6 +3,7 @@ package org.chemthunder.yggdrasil.api.render;
 import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.util.math.ColorHelper;
 import net.minecraft.util.math.RotationAxis;
 import net.minecraft.util.math.Vec2f;
 
@@ -23,6 +24,18 @@ public class Nitro {
         vert(matrix, vertices, x2, y2, z2, u2, v1);
         vert(matrix, vertices, x3, y3, z3, u2, v2);
         vert(matrix, vertices, x4, y4, z4, u1, v2);
+    }
+
+    private static void quad(MatrixStack.Entry matrix, VertexConsumer vertices, float x1, float y1, float z1, float x2, float y2, float z2, float x3, float y3, float z3, float x4, float y4, float z4, float u1, float v1, float u2, float v2, int color) {
+        int a = color >> 24 & 255;
+        int r = color >> 16 & 255;
+        int g = color >> 8 & 255;
+        int b = color & 255;
+
+        vert(matrix, vertices, x1, y1, z1, u1, v1, a, r, g, b);
+        vert(matrix, vertices, x2, y2, z2, u2, v1, a, r, g, b);
+        vert(matrix, vertices, x3, y3, z3, u2, v2, a, r, g, b);
+        vert(matrix, vertices, x4, y4, z4, u1, v2, a, r, g, b);
     }
 
     private static void quad(MatrixStack.Entry matrix, VertexConsumer vertices, float x1, float y1, float z1, float x2, float y2, float z2, float x3, float y3, float z3, float x4, float y4, float z4, float u1, float v1, float u2, float v2, float u3, float v3, float u4, float v4) {
@@ -51,14 +64,19 @@ public class Nitro {
         vertices.vertex(matrix, x, y, z).color(1.0F, 1.0F, 1.0F, 1.0F).texture(u, v).overlay(OverlayTexture.DEFAULT_UV).light(15728880).normal(matrix, 0.0F, 1.0F, 0.0F);
     }
 
-    private static void vert(MatrixStack.Entry matrix, VertexConsumer vertices, float x, float y, float z, float u, float v, float alpha, float red, float green, float blue) {
-        vertices.vertex(matrix, x, y, z).color(red, green, blue, alpha).texture(u, v).overlay(OverlayTexture.DEFAULT_UV).light(15728880).normal(matrix, 0.0F, 1.0F, 0.0F);
+    private static void vert(MatrixStack.Entry matrix, VertexConsumer vertices, float x, float y, float z, float u, float v, int alpha, int red, int green, int blue) {
+        vertices.vertex(matrix, x, y, z)
+                .color(red, green, blue, alpha)
+                .texture(u, v)
+                .overlay(OverlayTexture.DEFAULT_UV)
+                .light(0xFFFFFF)
+                .normal(matrix, 0.0F, 0.0F, 1.0F);
     }
 
 
 
     /// RENDERERS
-    public static void texCube(MatrixStack matrices, VertexConsumer vertices, double x, double y, double z, float inflation, Vec2f timeOffset, float tileSize) {
+    public static void texCube(MatrixStack matrices, VertexConsumer vertices, double x, double y, double z, float inflation, Vec2f timeOffset, float tileSize, int color) {
         MatrixStack.Entry entry = matrices.peek();
         float x0 = (float)x + 0.5F - inflation;
         float x1 = (float)x + 0.5F + inflation;
@@ -80,12 +98,12 @@ public class Nitro {
         float textureOffsetY = timeOffset.y;
         u0 += textureOffsetY;
         u1 += textureOffsetY;
-        quad(entry, vertices, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1, u0, v0, u1, v1);
-        quad(entry, vertices, x1, y0, z0, x0, y0, z0, x0, y1, z0, x1, y1, z0, u0, v0, u1, v1);
-        quad(entry, vertices, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0, u0, v0, u1, v1);
-        quad(entry, vertices, x1, y0, z1, x1, y0, z0, x1, y1, z0, x1, y1, z1, u0, v0, u1, v1);
-        quad(entry, vertices, x0, y1, z1, x1, y1, z1, x1, y1, z0, x0, y1, z0, u0, v0, u1, v1);
-        quad(entry, vertices, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1, u0, v0, u1, v1);
+        quad(entry, vertices, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1, u0, v0, u1, v1, color);
+        quad(entry, vertices, x1, y0, z0, x0, y0, z0, x0, y1, z0, x1, y1, z0, u0, v0, u1, v1, color);
+        quad(entry, vertices, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0, u0, v0, u1, v1, color);
+        quad(entry, vertices, x1, y0, z1, x1, y0, z0, x1, y1, z0, x1, y1, z1, u0, v0, u1, v1, color);
+        quad(entry, vertices, x0, y1, z1, x1, y1, z1, x1, y1, z0, x0, y1, z0, u0, v0, u1, v1, color);
+        quad(entry, vertices, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1, u0, v0, u1, v1, color);
     }
 
     public static void texSphere(MatrixStack matrices, VertexConsumer vertices, double x, double y, double z, float radius, int quality, float rotation) {

@@ -16,8 +16,8 @@ public class YggParticleProvider extends AcornParticleGen {
     public void generate(AcornParticleGen.ParticleDataConsumer consumer) {
         consumer.accept(YggParticleTypes.CONSUME, rangeBetween(Yggdrasil.id("consume"), 0, 4));
 
-        consumer.accept(YggParticleTypes.SYLV_DASH, Yggdrasil.id("sylv_dash"));
-        consumer.accept(YggParticleTypes.SYLV_BLOCK, Yggdrasil.id("sylv_block"));
+        consumer.accept(YggParticleTypes.SYLVATICUS_DASH, Yggdrasil.id("sylv_dash"));
+        consumer.accept(YggParticleTypes.SYLVATICUS_BLOCK, Yggdrasil.id("sylv_block"));
 
         consumer.accept(YggParticleTypes.TAPROOT_EMIT, Yggdrasil.id("taproot_emit"));
     }

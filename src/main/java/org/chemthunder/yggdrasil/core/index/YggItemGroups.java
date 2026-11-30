@@ -2,8 +2,6 @@ package org.chemthunder.yggdrasil.core.index;
 
 import net.acoyt.acornlib.api.registrants.CreativeModeTabRegistrant;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.RegistryKey;
@@ -23,19 +21,18 @@ public interface YggItemGroups {
     ItemGroup ITEM_GROUP = GROUPS.register(GROUP_KEY.getValue().getPath(), FabricItemGroup.builder()
             .icon(() -> new ItemStack(YggItems.BOTTLED_SAP))
             .displayName(Text.translatable("itemGroup." + Yggdrasil.MOD_ID).withColor(0xFFfff3bd)) // 0xFF611437
+            .entries(YggItemGroups::addEntries)
             .build());
 
-    static void init() {
-        ItemGroupEvents.modifyEntriesEvent(GROUP_KEY).register(YggItemGroups::addEntries);
-    }
+    static void init() {}
 
-    private static void addEntries(FabricItemGroupEntries entries) {
+    private static void addEntries(ItemGroup.DisplayContext displayContext, ItemGroup.Entries entries) {
         entries.add(YggItems.BOTTLED_SAP);
 
         for (ToxicationEffect effect : ToxicationEffectResourceReloadListener.collectEffects()) {
             ItemStack stack = new ItemStack(YggItems.BOTTLED_SAP);
 
-            stack.set(YggComponentTypes.TOX_EFFECT, effect);
+            stack.set(YggComponentTypes.TOXICATION_EFFECT, effect);
             entries.add(stack);
         }
     }

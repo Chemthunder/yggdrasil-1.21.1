@@ -1,4 +1,8 @@
 {
-  "item.yggdrasil.bottled_sap": "Bottle of Sap",
+  "block.yggdrasil.potted_yggdrasil_sapling": "Potted Yggdrasil Sapling",
+  "block.yggdrasil.taproot": "Taproot",
+  "block.yggdrasil.yggdrasil_sapling": "Yggdrasil Sapling",
+  "item.yggdrasil.bottled_sap": "Bottled Sap",
+  "item.yggdrasil.sylvaticus": "Sylvaticus",
   "itemGroup.yggdrasil": "Yggdrasil"
 }

@@ -1,4 +1,4 @@
-package org.chemthunder.yggdrasil.core.index;
+package org.chemthunder.yggdrasil.core.index.tag;
 
 import net.acoyt.acornlib.api.builder.TagBuilder;
 import net.minecraft.item.Item;

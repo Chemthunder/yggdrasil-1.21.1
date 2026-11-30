@@ -1,4 +1,4 @@
-package org.chemthunder.yggdrasil.mixin;
+package org.chemthunder.yggdrasil.mixin.client;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -18,29 +18,34 @@ import static org.chemthunder.yggdrasil.core.Yggdrasil.id;
 public abstract class InGameHudMixin {
     @Shadow @Nullable protected abstract PlayerEntity getCameraPlayer();
 
-    @WrapOperation(method = "drawHeart", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/hud/InGameHud$HeartType;getTexture(ZZZ)Lnet/minecraft/util/Identifier;"))
+    @WrapOperation(
+            method = "drawHeart",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/gui/hud/InGameHud$HeartType;getTexture(ZZZ)Lnet/minecraft/util/Identifier;"
+            )
+    )
     private Identifier customHearts(InGameHud.HeartType instance, boolean hardcore, boolean half, boolean blinking, Operation<Identifier> original) {
         PlayerEntity player = this.getCameraPlayer();
 
-        if (player != null) {
-            if (BoxComponent.KEY.get(player).isInBox() || TrustedComponent.KEY.get(player).isTrusted()) {
-                if (instance != InGameHud.HeartType.CONTAINER && instance != InGameHud.HeartType.ABSORBING && instance != InGameHud.HeartType.POISONED && instance != InGameHud.HeartType.WITHERED) {
-                    if (blinking) {
-                        if (half) {
-                            return id("hud/heart/half_blinking");
-                        } else {
-                            return id("hud/heart/full_blinking");
-                        }
+        if (player != null && (BoxComponent.KEY.get(player).isInBox() || TrustedComponent.KEY.get(player).isTrusted())) {
+            if (instance != InGameHud.HeartType.CONTAINER && instance != InGameHud.HeartType.ABSORBING && instance != InGameHud.HeartType.POISONED && instance != InGameHud.HeartType.WITHERED) {
+                if (blinking) {
+                    if (half) {
+                        return id("hud/heart/half_blinking");
                     } else {
-                        if (half) {
-                            return id("hud/heart/half");
-                        } else {
-                            return id("hud/heart/full");
-                        }
+                        return id("hud/heart/full_blinking");
+                    }
+                } else {
+                    if (half) {
+                        return id("hud/heart/half");
+                    } else {
+                        return id("hud/heart/full");
                     }
                 }
             }
         }
+
         return original.call(instance, hardcore, half, blinking);
     }
 }

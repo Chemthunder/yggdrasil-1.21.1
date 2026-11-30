@@ -17,9 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(value = Item.class)
 public abstract class ItemMixin {
-
     @Inject(method = "useOnBlock", at = @At(value = "HEAD"))
-    private void yggdrasil$getThings(ItemUsageContext context, CallbackInfoReturnable<ActionResult> cir) {
+    private void yggdrasil$acquireBottledSap(ItemUsageContext context, CallbackInfoReturnable<ActionResult> cir) {
         PlayerEntity player = context.getPlayer();
 
         if (player != null) {
