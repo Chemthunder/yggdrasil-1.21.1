@@ -27,9 +27,8 @@ public abstract class ItemMixin {
 
             if (stack.getItem() instanceof AxeItem && offStack.isOf(Items.GLASS_BOTTLE)) {
                 if (context.getWorld().getBlockState(context.getBlockPos()).isIn(ConventionalBlockTags.STRIPPED_LOGS)) {
-                    if (BoxComponent.KEY.get(player).isInBox()) {
+                    if (BoxComponent.KEY.get(player).isInBox() && player.getInventory().insertStack(new ItemStack(YggItems.BOTTLED_SAP))) {
                         offStack.decrement(1);
-                        player.giveItemStack(new ItemStack(YggItems.BOTTLED_SAP));
 
                         player.swingHand(player.getActiveHand());
 

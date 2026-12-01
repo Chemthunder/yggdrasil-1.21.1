@@ -11,42 +11,53 @@ uniform mat4 ModelViewMat;
 uniform mat4 ProjMat;
 uniform int FogShape;
 uniform vec3 WorldBoxPosition;
+uniform float WorldBoxRadius;
 
 out vec2 texCoord0;
 out float vertexDistance;
 out vec4 vertexColor;
+out float posAlpha;
 
-float squaredMagnitude(vec3 pos) {
+vec3 boxMax(float radius) {
     float maxX = WorldBoxPosition.x + radius / 2;
     float maxY = WorldBoxPosition.y + radius / 2;
     float maxZ = WorldBoxPosition.z + radius / 2;
 
+    return vec3(maxX, maxY, maxZ);
+}
+
+vec3 boxMin(float radius) {
     float minX = WorldBoxPosition.x - radius / 2;
     float minY = WorldBoxPosition.y - radius / 2;
     float minZ = WorldBoxPosition.z - radius / 2;
 
-    float d = max(max(minX - pos.x, pos.x - maxX), 0.0);
-    float e = max(max(minY - pos.y, pos.y - maxY), 0.0);
-    float f = max(max(minZ - pos.z, pos.z - maxZ), 0.0);
+    return vec3(minX, minY, minZ);
+}
+
+float squaredMagnitude(vec3 pos, float radius) {
+    vec3 minB = boxMin(radius);
+    vec3 maxB = boxMax(radius);
+
+    float d = max(max(minB.x - pos.x, pos.x - maxB.x), 0.0);
+    float e = max(max(minB.y - pos.y, pos.y - maxB.y), 0.0);
+    float f = max(max(minB.z - pos.z, pos.z - maxB.z), 0.0);
     return d * d + e * e + f * f;
 }
 
-// TODO: Add fading and separate alpha getter, as well as increasing radius
-bool isLocationInRange(vec3 pos) {
-    float radius = 40.0;
+float distanceAlpha(vec3 pos, float radius) {
+    vec3 minB = boxMin(radius);
+    vec3 maxB = boxMax(radius);
 
-    float maxX = WorldBoxPosition.x + radius / 2;
-    float maxY = WorldBoxPosition.y + radius / 2;
-    float maxZ = WorldBoxPosition.z + radius / 2;
+    float outside = squaredMagnitude(pos, radius);
+    float wallDist = outside > 0 ? sqrt(outside) : min(
+            min(pos.x - minB.x, maxB.x - pos.x),
+            min(
+                    min(pos.y - minB.y, maxB.y - pos.y),
+                    min(pos.z - minB.z, maxB.z - pos.z)
+            )
+    );
 
-    float minX = WorldBoxPosition.x - radius / 2;
-    float minY = WorldBoxPosition.y - radius / 2;
-    float minZ = WorldBoxPosition.z - radius / 2;
-
-    float outside = squaredMagnitude(pos);
-    float borderDistance = outside > 0 ? sqrt(outside) : min(min(pos.x - minX, maxX - pos.x), min(min(pos.y - minY, maxY - pos.y), min(pos.z - minZ, maxZ - pos.z)));
-    alpha = clamp(1.0 - ((borderDistance - 50.0) / 50.0), 0.0, 1.0);
-    return alpha > 0.0;
+    return clamp((wallDist - radius) / radius, 0.0, 1.0);
 }
 
 void main() {
@@ -55,9 +66,6 @@ void main() {
 
     texCoord0 = UV0;
     vertexDistance = fog_distance(pos.xyz, FogShape);
-    if (isLocationInRange(pos.xyz)) {
-        vertexColor = vec4(Color.rgb, 0.0);
-    } else {
-        vertexColor = Color;
-    }
+    posAlpha = distanceAlpha(pos.xyz, WorldBoxRadius);
+    vertexColor = vec4(Color.rgb, posAlpha);
 }

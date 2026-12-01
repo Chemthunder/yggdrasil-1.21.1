@@ -24,6 +24,7 @@ public class SaplingComponent implements AutoSyncedComponent {
     private BlockPos position = null;
     private static final String POSITION_KEY = "Position";
 
+    // Non-synced variable
     private Box worldBox = null;
 
     public SaplingComponent(World world) {

@@ -9,7 +9,8 @@
         "ItemMixin",
         "LivingEntityMixin",
         "MobEntityMixin",
-        "access.BeaconBlockEntityAccessor"
+        "access.BeaconBlockEntityAccessor",
+        "compat.sodium.CloudRendererMixin"
     ],
     "client": [
         "client.BeaconBlockEntityRendererMixin",

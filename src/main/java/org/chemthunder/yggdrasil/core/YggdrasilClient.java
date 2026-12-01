@@ -36,6 +36,9 @@ public class YggdrasilClient implements ClientModInitializer {
 
     public static Set<BlockEntity> blockEntities = new HashSet<>();
 
+    // Rendering shit so it doesn't lag as much
+    public static Box localWorldBox;
+
     public void onInitializeClient() {
         YggModelLayers.clientInit();
         YggParticleTypes.clientInit();
@@ -63,6 +66,10 @@ public class YggdrasilClient implements ClientModInitializer {
             ClientWorld world = client.world;
             if (world == null && !blockEntities.isEmpty()) {
                 blockEntities.clear();
+            }
+
+            if (getWorldBox() != localWorldBox) {
+                localWorldBox = getWorldBox();
             }
         });
 
@@ -95,10 +102,17 @@ public class YggdrasilClient implements ClientModInitializer {
     }
 
     public static Vector3f getBoxPos() {
-        Box box = getWorldBox();
+        Box box = localWorldBox;
         if (box == null) return new Vector3f();
 
         Vec3d pos = box.getCenter();
         return new Vector3f((float) pos.x, (float) pos.y, (float) pos.z);
+    }
+
+    public static float getBoxRadius() {
+        Box box = localWorldBox;
+        if (box == null) return 0.0F;
+
+        return (float) box.getAverageSideLength();
     }
 }
