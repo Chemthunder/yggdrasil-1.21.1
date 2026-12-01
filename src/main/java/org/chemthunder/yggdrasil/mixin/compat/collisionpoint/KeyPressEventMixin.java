@@ -1,4 +1,4 @@
-package org.chemthunder.yggdrasil.mixin.compat.collisionpoint;
+/*package org.chemthunder.yggdrasil.mixin.compat.collisionpoint;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -10,11 +10,12 @@ import org.bouncingelf10.collisionpoint.event.KeyPressEvent;
 import org.bouncingelf10.collisionpoint.event.system.data.codec.EventData;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+*/
 
 /**
  * @author AcoYT
  */
-@Environment(EnvType.CLIENT)
+/*@Environment(EnvType.CLIENT)
 @Mixin(KeyPressEvent.class)
 public abstract class KeyPressEventMixin {
     @WrapOperation(
@@ -33,3 +34,4 @@ public abstract class KeyPressEventMixin {
         original.call(id, eventData);
     }
 }
+*/

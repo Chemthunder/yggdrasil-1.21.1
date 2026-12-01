@@ -19,8 +19,7 @@
         "client.MinecraftClientMixin",
         "client.PlayerEntityRendererMixin",
         "client.ShaderProgramMixin",
-        "client.WorldRendererMixin",
-        "compat.collisionpoint.KeyPressEventMixin"
+        "client.WorldRendererMixin"
     ],
     "injectors": {
         "defaultRequire": 1
