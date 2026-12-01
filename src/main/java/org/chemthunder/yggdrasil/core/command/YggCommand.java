@@ -20,16 +20,23 @@ import static net.minecraft.server.command.CommandManager.literal;
 /**
  * @author Chemthunder
  */
-public class YCommand implements CommandRegistrationCallback {
+public class YggCommand implements CommandRegistrationCallback {
     public void register(CommandDispatcher<ServerCommandSource> dispatcher, CommandRegistryAccess commandRegistryAccess, CommandManager.RegistrationEnvironment registrationEnvironment) {
-        dispatcher.register(literal("yggdrasil").requires(YCommand::isViable)
+        dispatcher.register(literal("yggdrasil").requires(YggCommand::isViable)
                 .then(literal("entity")
-                        .then(literal("setPos")
-                                .then(argument("pos", BlockPosArgumentType.blockPos())
-                                        .executes(context -> {
-                                            BlockPos pos = BlockPosArgumentType.getBlockPos(context, "pos");
-                                            YggdrasilComponent.KEY.get(context.getSource().getWorld()).setPos(pos.toCenterPos());
+                        .then(literal("pos")
+                                .then(literal("set")
+                                        .then(argument("pos", BlockPosArgumentType.blockPos())
+                                                .executes(context -> {
+                                                    BlockPos pos = BlockPosArgumentType.getBlockPos(context, "pos");
+                                                    YggdrasilComponent.KEY.get(context.getSource().getWorld()).setPos(pos);
 
+                                                    return Command.SINGLE_SUCCESS;
+                                                })
+                                        )
+                                ).then(literal("clear")
+                                        .executes(context -> {
+                                            YggdrasilComponent.KEY.get(context.getSource().getWorld()).setPos(null);
                                             return Command.SINGLE_SUCCESS;
                                         })
                                 )
@@ -43,15 +50,6 @@ public class YCommand implements CommandRegistrationCallback {
                                     YggdrasilComponent.KEY.get(context.getSource().getWorld()).reset(false);
                                     return Command.SINGLE_SUCCESS;
                                 })
-                        ).then(literal("toggleState")
-                                .then(argument("state", BoolArgumentType.bool())
-                                        .executes(context -> {
-                                            boolean value = BoolArgumentType.getBool(context, "state");
-                                            YggdrasilComponent.KEY.get(context.getSource().getWorld()).setPlaced(value);
-
-                                            return Command.SINGLE_SUCCESS;
-                                        })
-                                )
                         )
                 ).then(literal("flags")
                         .then(literal("player:trusted")

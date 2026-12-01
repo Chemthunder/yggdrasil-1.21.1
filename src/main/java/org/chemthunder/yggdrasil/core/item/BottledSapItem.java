@@ -57,6 +57,7 @@ public class BottledSapItem extends Item implements ModelVaryingItem {
                                 1
                         );
                     }
+
                     return true;
                 }
             }

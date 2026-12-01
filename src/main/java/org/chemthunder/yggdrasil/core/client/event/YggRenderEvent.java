@@ -10,9 +10,9 @@ import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RotationAxis;
 import net.minecraft.util.math.Vec2f;
-import net.minecraft.util.math.Vec3d;
 import org.chemthunder.yggdrasil.api.render.Nitro;
 import org.chemthunder.yggdrasil.core.Yggdrasil;
 import org.chemthunder.yggdrasil.core.cca.world.YggdrasilComponent;
@@ -21,18 +21,18 @@ import org.chemthunder.yggdrasil.core.index.YggModelLayers;
 
 @Environment(EnvType.CLIENT)
 public class YggRenderEvent implements WorldRenderEvents.Last {
-    public void onLast(WorldRenderContext worldRenderContext) {
-        MatrixStack matrixStack = worldRenderContext.matrixStack();
-        VertexConsumerProvider consumers = worldRenderContext.consumers();
+    public void onLast(WorldRenderContext context) {
+        MatrixStack matrixStack = context.matrixStack();
+        VertexConsumerProvider consumers = context.consumers();
         YggdrasilComponent component = YggdrasilComponent.KEY.get(MinecraftClient.getInstance().world);
-        Vec3d pos = component.getPos();
+        BlockPos pos = component.getPos();
 
-        if (matrixStack != null && component.isPlaced()) {
-            float x = (float) (pos.x - worldRenderContext.camera().getPos().x);
-            float y = (float) (pos.y - worldRenderContext.camera().getPos().y);
-            float z = (float) (pos.z - worldRenderContext.camera().getPos().z);
+        if (matrixStack != null && pos != null) {
+            float x = (float) (pos.getX() + 0.5 - context.camera().getPos().x);
+            float y = (float) (pos.getX() + 0.5 - context.camera().getPos().y);
+            float z = (float) (pos.getX() + 0.5 - context.camera().getPos().z);
 
-            float delta = worldRenderContext.tickCounter().getTickDelta(false);
+            float delta = context.tickCounter().getTickDelta(false);
 
             {
                 matrixStack.push();

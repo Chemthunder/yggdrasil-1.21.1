@@ -22,32 +22,25 @@ public class BoxComponent implements AutoSyncedComponent, CommonTickingComponent
     private final LivingEntity living;
 
     private boolean inBox = false;
+    private static final String IN_BOX = "InBox";
 
     public BoxComponent(LivingEntity living) {
         this.living = living;
     }
 
     public void tick() {
-        YggdrasilComponent w = YggdrasilComponent.KEY.get(living.getWorld());
+        YggdrasilComponent component = YggdrasilComponent.KEY.get(living.getWorld());
 
-        if (w.isPlaced()) {
-            Box collider = new Box(w.getBPos()).expand(w.getRadius());
+        if (component.getPos() != null) {
+            Box collider = new Box(component.getPos()).expand(component.getRadius());
+            boolean isInBox = collider.contains(living.getPos());
 
-            if (collider.contains(living.getPos())) {
-                if (!inBox) {
-                    inBox = true;
-                    sync();
-                }
-            } else {
-                if (inBox) {
-                    inBox = false;
-                    sync();
-                }
+            if (isInBox != inBox) {
+                setInBox(isInBox);
             }
         } else {
             if (inBox) {
-                inBox = false;
-                sync();
+                setInBox(false);
             }
         }
     }
@@ -57,11 +50,11 @@ public class BoxComponent implements AutoSyncedComponent, CommonTickingComponent
     }
 
     public void readFromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup wrapperLookup) {
-        inBox = nbt.getBoolean("InBox");
+        inBox = nbt.getBoolean(IN_BOX);
     }
 
     public void writeToNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup wrapperLookup) {
-        nbt.putBoolean("InBox", inBox);
+        nbt.putBoolean(IN_BOX, inBox);
     }
 
     public boolean isInBox() {

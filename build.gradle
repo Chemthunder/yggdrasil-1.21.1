@@ -44,6 +44,12 @@ repositories {
         name = 'BlameJared Maven (CrT / Bookshelf)'
         url = 'https://maven.blamejared.com'
     }
+
+    // Sodium
+    maven {
+        name "CaffeineMC"
+        url "https://maven.caffeinemc.net/releases" // or /snapshots
+    }
 }
 
 fabricApi {
@@ -74,6 +80,8 @@ dependencies {
 
     modApi ("com.terraformersmc:modmenu:${project.modmenu_version}")
     modImplementation ("maven.modrinth:midnightlib:${project.midnightlib_version}")
+
+    modCompileOnly ("maven.modrinth:sodium:${project.sodium_version}")
 
     modImplementation include("org.ladysnake.cardinal-components-api:cardinal-components-base:${project.cca_version}")
     modImplementation include("org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}")

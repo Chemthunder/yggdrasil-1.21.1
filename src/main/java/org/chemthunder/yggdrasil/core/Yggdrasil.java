@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.resource.ResourceType;
 import net.minecraft.util.Identifier;
-import org.chemthunder.yggdrasil.core.command.YCommand;
+import org.chemthunder.yggdrasil.core.command.YggCommand;
 import org.chemthunder.yggdrasil.core.index.*;
 import org.chemthunder.yggdrasil.core.networking.YggNetworking;
 import org.chemthunder.yggdrasil.core.util.ToxicationEffectResourceReloadListener;
@@ -18,7 +18,7 @@ public class Yggdrasil implements ModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	public void onInitialize() {
-        CommandRegistrationCallback.EVENT.register(new YCommand());
+        CommandRegistrationCallback.EVENT.register(new YggCommand());
 
         YggItems.init();
         YggComponentTypes.init();

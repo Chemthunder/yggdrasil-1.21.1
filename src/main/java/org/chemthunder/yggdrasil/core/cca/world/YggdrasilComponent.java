@@ -1,10 +1,10 @@
 package org.chemthunder.yggdrasil.core.cca.world;
 
 import com.nitron.nitrogen.util.interfaces.ScreenShaker;
+import net.acoyt.acornlib.api.util.PortingUtils;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.chemthunder.yggdrasil.core.Yggdrasil;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
@@ -14,6 +14,7 @@ import org.ladysnake.cca.api.v3.component.tick.CommonTickingComponent;
 
 /**
  * @author Chemthunder
+ * I'm so sorry I got so carried away with this class :sob:
  */
 public class YggdrasilComponent implements AutoSyncedComponent, CommonTickingComponent {
     public static final ComponentKey<YggdrasilComponent> KEY = ComponentRegistry.getOrCreate(
@@ -23,25 +24,26 @@ public class YggdrasilComponent implements AutoSyncedComponent, CommonTickingCom
     private final World world;
 
     private static final float MAX_RADIUS = 50.0F;
-    private static final float radiusA = 0.1F;
+    private static final float EXPAND_BY = MAX_RADIUS / 100.0F;
 
-    private int age = 0;
-    private int delayToExpand = (5 * 20);
+    private int age = 0, delayToExpand = (5 * 20);
+    private static final String AGE_KEY = "Age", DELAY_TO_EXPAND_KEY = "DelayToExpand";
 
     private float radius = 0.0F;
+    private static final String RADIUS_KEY = "Radius";
 
-    private boolean placed = false;
-    private boolean burning = false;
-    private boolean cracked = false;
+    private boolean burning = false, cracked = false;
+    private static final String BURNING_KEY = "Burning", CRACKED_KEY = "Cracked";
 
-    private Vec3d pos = Vec3d.ZERO;
+    private BlockPos pos = null;
+    private static final String POS_KEY = "Pos";
 
     public YggdrasilComponent(World world) {
         this.world = world;
     }
 
     public void tick() {
-        if (placed) {
+        if (pos != null) {
             age++;
 
             if (delayToExpand > 0) {
@@ -53,7 +55,7 @@ public class YggdrasilComponent implements AutoSyncedComponent, CommonTickingCom
 
             if (delayToExpand <= 0) {
                 if (radius < MAX_RADIUS) {
-                    radius += radiusA;
+                    radius += EXPAND_BY;
 
                     world.getPlayers().forEach(capture -> {
                         if (capture instanceof ScreenShaker shaker) {
@@ -69,7 +71,6 @@ public class YggdrasilComponent implements AutoSyncedComponent, CommonTickingCom
         radius = 0.0F;
         if (!skip) delayToExpand = (5 * 20);
         age = 0;
-        placed = true;
 
         sync();
     }
@@ -78,61 +79,36 @@ public class YggdrasilComponent implements AutoSyncedComponent, CommonTickingCom
         KEY.sync(world);
     }
 
-    public void readFromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup wrapperLookup) {
-        pos = new Vec3d(
-                nbt.getDouble("X"),
-                nbt.getDouble("Y"),
-                nbt.getDouble("Z")
-        );
+    public void readFromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
+        pos = PortingUtils.read(POS_KEY, BlockPos.CODEC, nbt, registries).orElse(null);
 
-        age = nbt.getInt("Age");
-        delayToExpand = nbt.getInt("DToExpand");
+        age = nbt.getInt(AGE_KEY);
+        delayToExpand = nbt.getInt(DELAY_TO_EXPAND_KEY);
 
-        radius = nbt.getFloat("Radius");
+        radius = nbt.getFloat(RADIUS_KEY);
 
-        placed = nbt.getBoolean("Placed");
-        burning = nbt.getBoolean("Burning");
-        cracked = nbt.getBoolean("Cracked");
+        burning = nbt.getBoolean(BURNING_KEY);
+        cracked = nbt.getBoolean(CRACKED_KEY);
     }
 
-    public void writeToNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup wrapperLookup) {
-        nbt.putDouble("X", pos.x);
-        nbt.putDouble("Y", pos.y);
-        nbt.putDouble("Z", pos.z);
+    public void writeToNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
+        if (pos != null) PortingUtils.store(POS_KEY, BlockPos.CODEC, pos, nbt, registries);
 
-        nbt.putInt("Age", age);
-        nbt.putInt("DToExpand", delayToExpand);
+        nbt.putInt(AGE_KEY, age);
+        nbt.putInt(DELAY_TO_EXPAND_KEY, delayToExpand);
 
-        nbt.putFloat("Radius", radius);
+        nbt.putFloat(RADIUS_KEY, radius);
 
-        nbt.putBoolean("Placed", placed);
-        nbt.putBoolean("Burning", burning);
-        nbt.putBoolean("Cracked", cracked);
+        nbt.putBoolean(BURNING_KEY, burning);
+        nbt.putBoolean(CRACKED_KEY, cracked);
     }
 
-    public Vec3d getPos() {
+    public BlockPos getPos() {
         return pos;
     }
 
-    public void setPos(Vec3d pos) {
+    public void setPos(BlockPos pos) {
         this.pos = pos;
-        sync();
-    }
-
-    public BlockPos getBPos() {
-        return new BlockPos.Mutable(
-                pos.x,
-                pos.y,
-                pos.z
-        );
-    }
-
-    public boolean isPlaced() {
-        return placed;
-    }
-
-    public void setPlaced(boolean placed) {
-        this.placed = placed;
         sync();
     }
 
