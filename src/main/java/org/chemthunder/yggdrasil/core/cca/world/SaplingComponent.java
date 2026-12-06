@@ -32,6 +32,9 @@ public class SaplingComponent implements AutoSyncedComponent, CommonTickingCompo
     private int maxAngerTime = 0;
     private static final String MAX_ANGER_TIME_KEY = "MaxAngerTime";
 
+    private float radius = 50.0F;
+    private static final String RADIUS_KEY = "Radius";
+
     // Non-synced variable
     private Box worldBox = null;
 
@@ -72,12 +75,14 @@ public class SaplingComponent implements AutoSyncedComponent, CommonTickingCompo
         position = PortingUtils.read(POSITION_KEY, BlockPos.CODEC, nbt, registries).orElse(null);
         angeredTime = nbt.getInt(ANGERED_TIME_KEY);
         maxAngerTime = nbt.getInt(MAX_ANGER_TIME_KEY);
+        radius = nbt.getFloat(RADIUS_KEY);
     }
 
     public void writeToNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         if (position != null) PortingUtils.store(POSITION_KEY, BlockPos.CODEC, position, nbt, registries);
         nbt.putInt(ANGERED_TIME_KEY, angeredTime);
         nbt.putInt(MAX_ANGER_TIME_KEY, maxAngerTime);
+        nbt.putFloat(RADIUS_KEY, radius);
     }
 
     public BlockPos getPosition() {
@@ -107,6 +112,15 @@ public class SaplingComponent implements AutoSyncedComponent, CommonTickingCompo
         sync();
     }
 
+    public float getRadius() {
+        return radius;
+    }
+
+    public void setRadius(float radius) {
+        this.radius = radius;
+        sync();
+    }
+
     @Nullable
     public Box getWorldBox() {
         if (position == null) return null;
@@ -115,7 +129,7 @@ public class SaplingComponent implements AutoSyncedComponent, CommonTickingCompo
     }
 
     private Box recalculateBox() {
-        Objects.requireNonNull(position, "Box");
-        return new Box(position).expand(40);
+        Objects.requireNonNull(position, "Position was null");
+        return new Box(position).offset(0.5, 0.5, 0.5).expand(radius);
     }
 }

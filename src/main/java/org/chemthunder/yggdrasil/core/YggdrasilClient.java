@@ -11,12 +11,12 @@ import net.minecraft.client.item.ModelPredicateProviderRegistry;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.item.Items;
-import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 import org.chemthunder.yggdrasil.api.ToxicationEffect;
 import org.chemthunder.yggdrasil.api.event.BypassTickrateTickEvent;
+import org.chemthunder.yggdrasil.compat.YggConfig;
 import org.chemthunder.yggdrasil.core.cca.world.SaplingComponent;
 import org.chemthunder.yggdrasil.core.client.event.ImpactFrameEvents;
 import org.chemthunder.yggdrasil.core.client.event.ScreenflashEvents;
@@ -25,10 +25,12 @@ import org.chemthunder.yggdrasil.core.client.event.YggRenderEvent;
 import org.chemthunder.yggdrasil.core.client.render.YggdrasilRenderer;
 import org.chemthunder.yggdrasil.core.index.*;
 import org.chemthunder.yggdrasil.core.networking.YggNetworking;
-import org.chemthunder.yggdrasil.core.util.ToxicationEffectResourceReloadListener;
 import org.joml.Vector3f;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class YggdrasilClient implements ClientModInitializer {
@@ -45,6 +47,8 @@ public class YggdrasilClient implements ClientModInitializer {
     public static int cachedTime = 0;
 
     public void onInitializeClient() {
+        YggConfig.init(Yggdrasil.MOD_ID, YggConfig.class);
+
         YggModelLayers.clientInit();
         YggParticleTypes.clientInit();
 
@@ -120,7 +124,7 @@ public class YggdrasilClient implements ClientModInitializer {
 
         ColorProviderRegistry.ITEM.register((stack, tintIndex) -> {
             if (stack.contains(YggComponentTypes.TOXICATION_EFFECT)) {
-                ToxicationEffect effect = stack.getOrDefault(YggComponentTypes.TOXICATION_EFFECT, ToxicationEffectResourceReloadListener.collectEffects().getFirst());
+                ToxicationEffect effect = stack.get(YggComponentTypes.TOXICATION_EFFECT);
 
                 if (effect != null && tintIndex == 1) {
                     return effect.color();

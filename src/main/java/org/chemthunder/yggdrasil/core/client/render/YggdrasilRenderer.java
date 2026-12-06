@@ -15,6 +15,7 @@ import net.minecraft.util.math.*;
 import net.minecraft.world.World;
 import org.chemthunder.yggdrasil.api.render.Nitro;
 import org.chemthunder.yggdrasil.compat.IrisCompat;
+import org.chemthunder.yggdrasil.compat.YggConfig;
 import org.chemthunder.yggdrasil.core.Yggdrasil;
 import org.chemthunder.yggdrasil.core.YggdrasilClient;
 import org.chemthunder.yggdrasil.core.cca.world.SaplingComponent;
@@ -138,7 +139,7 @@ public class YggdrasilRenderer {
      * Thanky Mokus :3
      */
     private static float distanceAlpha(Box box, Vec3d pos) {
-        float maxDist = 5.0F;
+        float maxDist = YggConfig.yggRenderDistance;
         double outside = box.squaredMagnitude(pos);
         double borderDistance = outside > 0 ? Math.sqrt(outside) : Math.min(
                 Math.min(pos.x - box.minX, box.maxX - pos.x),

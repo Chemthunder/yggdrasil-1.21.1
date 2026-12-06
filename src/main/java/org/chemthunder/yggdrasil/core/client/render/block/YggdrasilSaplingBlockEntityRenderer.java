@@ -20,7 +20,6 @@ import org.chemthunder.yggdrasil.compat.IrisCompat;
 import org.chemthunder.yggdrasil.core.Yggdrasil;
 import org.chemthunder.yggdrasil.core.YggdrasilClient;
 import org.chemthunder.yggdrasil.core.block.entity.YggdrasilSaplingBlockEntity;
-import org.chemthunder.yggdrasil.core.cca.world.SaplingComponent;
 
 /**
  * @author AcoYT
