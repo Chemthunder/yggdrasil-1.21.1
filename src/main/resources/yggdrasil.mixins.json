@@ -10,6 +10,7 @@
         "LivingEntityMixin",
         "MobEntityMixin",
         "access.BeaconBlockEntityAccessor",
+        "compat.collisionpoint.CrossbowItemMixin",
         "compat.sodium.CloudRendererMixin"
     ],
     "client": [
@@ -17,9 +18,11 @@
         "client.GameRendererMixin",
         "client.InGameHudMixin",
         "client.MinecraftClientMixin",
+        "client.ModelLoaderMixin",
         "client.PlayerEntityRendererMixin",
         "client.ShaderProgramMixin",
-        "client.WorldRendererMixin"
+        "client.WorldRendererMixin",
+        "compat.collisionpoint.KeyPressEventMixin"
     ],
     "injectors": {
         "defaultRequire": 1

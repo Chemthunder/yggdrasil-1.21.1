@@ -3,7 +3,6 @@ package org.chemthunder.yggdrasil.core.command;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
-import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.command.CommandRegistryAccess;
 import net.minecraft.command.argument.BlockPosArgumentType;
 import net.minecraft.command.argument.EntityArgumentType;
@@ -20,8 +19,8 @@ import static net.minecraft.server.command.CommandManager.literal;
 /**
  * @author Chemthunder
  */
-public class YggCommand implements CommandRegistrationCallback {
-    public void register(CommandDispatcher<ServerCommandSource> dispatcher, CommandRegistryAccess commandRegistryAccess, CommandManager.RegistrationEnvironment registrationEnvironment) {
+public class YggCommand {
+    public static void register(CommandDispatcher<ServerCommandSource> dispatcher, CommandRegistryAccess ignoredAccess, CommandManager.RegistrationEnvironment ignoredDedicated) {
         dispatcher.register(literal("yggdrasil").requires(YggCommand::isViable)
                 .then(literal("entity")
                         .then(literal("pos")

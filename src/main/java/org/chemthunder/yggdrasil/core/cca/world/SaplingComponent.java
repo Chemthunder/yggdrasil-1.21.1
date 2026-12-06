@@ -7,22 +7,30 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.world.World;
 import org.chemthunder.yggdrasil.core.Yggdrasil;
+import org.chemthunder.yggdrasil.core.block.entity.YggdrasilSaplingBlockEntity;
 import org.jetbrains.annotations.Nullable;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
 import org.ladysnake.cca.api.v3.component.ComponentRegistry;
 import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
+import org.ladysnake.cca.api.v3.component.tick.CommonTickingComponent;
 
 import java.util.Objects;
 
 /**
  * @author AcoYT
  */
-public class SaplingComponent implements AutoSyncedComponent {
+public class SaplingComponent implements AutoSyncedComponent, CommonTickingComponent {
     public static final ComponentKey<SaplingComponent> KEY = ComponentRegistry.getOrCreate(Yggdrasil.id("sapling"), SaplingComponent.class);
     private final World world;
 
     private BlockPos position = null;
     private static final String POSITION_KEY = "Position";
+
+    private int angeredTime = 0;
+    private static final String ANGERED_TIME_KEY = "AngeredTime";
+
+    private int maxAngerTime = 0;
+    private static final String MAX_ANGER_TIME_KEY = "MaxAngerTime";
 
     // Non-synced variable
     private Box worldBox = null;
@@ -35,12 +43,41 @@ public class SaplingComponent implements AutoSyncedComponent {
         KEY.sync(world);
     }
 
+    public void tick() {
+        if (angeredTime != maxAngerTime) {
+            if (angeredTime > maxAngerTime) {
+                angeredTime--;
+            }
+
+            if (angeredTime < maxAngerTime) {
+                angeredTime++;
+            }
+
+            if (angeredTime == maxAngerTime) {
+                sync();
+            }
+        }
+
+        if (!world.isClient && position != null && !(world.getBlockEntity(position) instanceof YggdrasilSaplingBlockEntity)) {
+            position = null;
+            sync();
+        }
+
+        if (position == null) {
+            worldBox = null;
+        }
+    }
+
     public void readFromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         position = PortingUtils.read(POSITION_KEY, BlockPos.CODEC, nbt, registries).orElse(null);
+        angeredTime = nbt.getInt(ANGERED_TIME_KEY);
+        maxAngerTime = nbt.getInt(MAX_ANGER_TIME_KEY);
     }
 
     public void writeToNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         if (position != null) PortingUtils.store(POSITION_KEY, BlockPos.CODEC, position, nbt, registries);
+        nbt.putInt(ANGERED_TIME_KEY, angeredTime);
+        nbt.putInt(MAX_ANGER_TIME_KEY, maxAngerTime);
     }
 
     public BlockPos getPosition() {
@@ -52,6 +89,24 @@ public class SaplingComponent implements AutoSyncedComponent {
         sync();
     }
 
+    public int getAngeredTime() {
+        return angeredTime;
+    }
+
+    public void setAngeredTime(int angeredTime) {
+        this.angeredTime = angeredTime;
+        sync();
+    }
+
+    public int getMaxAngerTime() {
+        return maxAngerTime;
+    }
+
+    public void setMaxAngerTime(int maxAngerTime) {
+        this.maxAngerTime = maxAngerTime;
+        sync();
+    }
+
     @Nullable
     public Box getWorldBox() {
         if (position == null) return null;
@@ -59,7 +114,7 @@ public class SaplingComponent implements AutoSyncedComponent {
         return worldBox;
     }
 
-    public Box recalculateBox() {
+    private Box recalculateBox() {
         Objects.requireNonNull(position, "Box");
         return new Box(position).expand(40);
     }

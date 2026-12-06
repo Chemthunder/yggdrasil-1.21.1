@@ -18,6 +18,7 @@ import net.minecraft.world.World;
 import org.chemthunder.yggdrasil.core.Yggdrasil;
 import org.chemthunder.yggdrasil.core.YggdrasilClient;
 import org.chemthunder.yggdrasil.core.block.entity.YggdrasilSaplingBlockEntity;
+import org.chemthunder.yggdrasil.core.cca.world.SaplingComponent;
 import org.chemthunder.yggdrasil.core.index.YggBlocks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -36,7 +37,9 @@ public abstract class BeaconBlockEntityRendererMixin {
 
         if (world != null && world.getBlockState(pos).isOf(YggBlocks.YGGDRASIL_SAPLING)) {
             YggdrasilClient.blockEntities.removeIf(e -> e instanceof BeaconBlockEntity);
-            YggdrasilClient.blockEntities.add(beaconBlockEntity);
+            if (YggdrasilClient.cachedTime <= 0 && SaplingComponent.KEY.get(world).getPosition() != null) {
+                YggdrasilClient.blockEntities.add(beaconBlockEntity);
+            }
         }
     }
 

@@ -24,23 +24,11 @@ public class YggdrasilSaplingBlockEntity extends BlockEntity {
     private String ownerUuid = "";
     private static final String OWNER_UUID_KEY = "OwnerUuid";
 
-    private int animationTicks = 0;
-    private static final String ANIMATION_TICKS_KEY = "AnimationTicks";
-
-    public static final int RANGE = 300;
-
     public YggdrasilSaplingBlockEntity(BlockPos pos, BlockState state) {
         super(YggBlockEntities.YGGDRASIL_SAPLING, pos, state);
     }
 
-    public void tick(World world, BlockPos pos, BlockState state) {
-        if (animationTicks > 0) {
-            animationTicks--;
-            if (animationTicks == 0) {
-                sendBlockUpdated();
-            }
-        }
-    }
+    public void tick(World world, BlockPos pos, BlockState state) {}
 
     public void sendBlockUpdated() {
         this.markDirty();
@@ -51,12 +39,10 @@ public class YggdrasilSaplingBlockEntity extends BlockEntity {
 
     public void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         ownerUuid = nbt.getString(OWNER_UUID_KEY);
-        animationTicks = nbt.getInt(ANIMATION_TICKS_KEY);
     }
 
     public void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         nbt.putString(OWNER_UUID_KEY, ownerUuid);
-        nbt.putInt(ANIMATION_TICKS_KEY, animationTicks);
     }
 
     public String getOwnerUuid() {
@@ -66,15 +52,6 @@ public class YggdrasilSaplingBlockEntity extends BlockEntity {
     public void setOwnerUuid(Entity entity) {
         if (!(entity instanceof PlayerEntity player)) return;
         this.ownerUuid = player.getUuidAsString();
-        sendBlockUpdated();
-    }
-
-    public int getAnimationTicks() {
-        return animationTicks;
-    }
-
-    public void setAnimationTicks(int animationTicks) {
-        this.animationTicks = animationTicks;
         sendBlockUpdated();
     }
 

@@ -1,37 +1,37 @@
-/*package org.chemthunder.yggdrasil.mixin.compat.collisionpoint;
+package org.chemthunder.yggdrasil.mixin.compat.collisionpoint;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.util.Identifier;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.hit.BlockHitResult;
 import org.bouncingelf10.collisionpoint.event.KeyPressEvent;
-import org.bouncingelf10.collisionpoint.event.system.data.codec.EventData;
+import org.chemthunder.yggdrasil.core.Yggdrasil;
+import org.chemthunder.yggdrasil.core.networking.c2s.AngerYggdrasilPayload;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-*/
 
 /**
  * @author AcoYT
  */
-/*@Environment(EnvType.CLIENT)
+@Environment(EnvType.CLIENT)
 @Mixin(KeyPressEvent.class)
 public abstract class KeyPressEventMixin {
     @WrapOperation(
             method = "lambda$registerKeyBindingEvents$1",
             at = @At(
                     value = "INVOKE",
-                    target = "Lorg/bouncingelf10/collisionpoint/event/system/managers/EventSystem;startClientEvent(Lnet/minecraft/util/Identifier;Lorg/bouncingelf10/collisionpoint/event/system/data/codec/EventData;)V"
+                    target = "Lorg/bouncingelf10/collisionpoint/event/KeyPressEvent;raycastBlock(Lnet/minecraft/entity/player/PlayerEntity;D)Lnet/minecraft/util/hit/BlockHitResult;"
             )
     )
-    private static void yggdrasil$handleBorder(Identifier id, EventData eventData, Operation<Void> original) {
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (client.player != null && client.player.isSneaking()) {
-            return;
+    private static BlockHitResult yggdrasil$handleBorder(PlayerEntity player, double reach, Operation<BlockHitResult> original) {
+        if (Yggdrasil.isInYggdrasil(player) && player.isSneaking()) {
+            ClientPlayNetworking.send(new AngerYggdrasilPayload(15));
+            return BlockHitResult.createMissed(null, null, null);
         }
 
-        original.call(id, eventData);
+        return original.call(player, reach);
     }
 }
-*/

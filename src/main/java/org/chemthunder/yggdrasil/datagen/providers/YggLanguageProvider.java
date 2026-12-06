@@ -21,5 +21,7 @@ public class YggLanguageProvider extends FabricLanguageProvider {
         YggBlocks.rant.registerLang(registries, builder);
 
         builder.add("itemGroup.yggdrasil", "Yggdrasil");
+
+        builder.add("tooltip.yggdrasil.hopeful", "You are §lhopeful§r of the future.");
     }
 }

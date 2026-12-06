@@ -5,6 +5,8 @@ import net.acoyt.acornlib.impl.client.model.PlaneModel;
 import net.acoyt.acornlib.impl.index.client.AcornModelLayerLocations;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.client.render.LightmapTextureManager;
+import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.block.entity.BlockEntityRenderer;
@@ -18,11 +20,13 @@ import org.chemthunder.yggdrasil.compat.IrisCompat;
 import org.chemthunder.yggdrasil.core.Yggdrasil;
 import org.chemthunder.yggdrasil.core.YggdrasilClient;
 import org.chemthunder.yggdrasil.core.block.entity.YggdrasilSaplingBlockEntity;
+import org.chemthunder.yggdrasil.core.cca.world.SaplingComponent;
 
 /**
  * @author AcoYT
  */
 @Environment(EnvType.CLIENT)
+@Deprecated
 public class YggdrasilSaplingBlockEntityRenderer implements BlockEntityRenderer<YggdrasilSaplingBlockEntity> {
     public static final Identifier TEXTURE = Yggdrasil.id("textures/entity/yggdrasil_beam.png");
     private final PlaneModel model;
@@ -32,22 +36,25 @@ public class YggdrasilSaplingBlockEntityRenderer implements BlockEntityRenderer<
     }
 
     public void render(YggdrasilSaplingBlockEntity entity, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay) {
-        YggdrasilClient.blockEntities.removeIf(e -> e instanceof YggdrasilSaplingBlockEntity);
-        YggdrasilClient.blockEntities.add(entity);
+        //YggdrasilClient.blockEntities.removeIf(e -> e instanceof YggdrasilSaplingBlockEntity);
+        //if (YggdrasilClient.cachedTime <= 0 && entity.getWorld() != null && SaplingComponent.KEY.get(entity.getWorld()).getPosition() != null) {
+        //    YggdrasilClient.blockEntities.add(entity);
+        //}
 
-        int animationTicks = entity.getAnimationTicks(); // ticks down from 50
-        float progress = animationTicks / 50.0F; // 1.0 - 0.0
-
-        for (int i = -6; i < YggdrasilClient.progression.length; i++) {
+        for (int i = -6; i < 7; i++) {
             matrices.push();
 
             int i2 = i < 0 ? -i : i;
 
-            int iProgress = YggdrasilClient.progression[i2];
+            YggdrasilClient.Entry entry = YggdrasilClient.progressEntries.get(i2);
+            YggdrasilClient.Entry defaultEntry = YggdrasilClient.Entry.DEFAULTS.get(i2);
 
-            float scale = 1.2F * ((i2 + 1) * i2 * i2) + (i2 == 1 ? 3 : 0);
+            float scaling = entry != null ? 1.0F - ((float) entry.grow / defaultEntry.grow) : 1.0F;
+            float up = entry != null ? 1.0F - ((float) entry.ascent / defaultEntry.ascent) : 1.0F;
 
-            matrices.translate(0.5, 7 * i + 0.5, 0.5);
+            float scale = (1.2F * ((i2 + 1) * i2 * i2) + (i2 == 1 ? 3 : 0)) * scaling;
+
+            matrices.translate(0.5, (7 * i) * up + 0.5, 0.5);
             matrices.scale(scale, scale, scale);
 
             RotationAxis axis = i2 % 2 == 0 ? RotationAxis.POSITIVE_Y : RotationAxis.NEGATIVE_Y;
@@ -56,7 +63,7 @@ public class YggdrasilSaplingBlockEntityRenderer implements BlockEntityRenderer<
             model.render(
                     matrices,
                     vertexConsumers.getBuffer(IrisCompat.getOrElse(VeilRenderType.get(Yggdrasil.id("beam"), TEXTURE), RenderLayer.getBeaconBeam(TEXTURE, true))),
-                    light, overlay,
+                    LightmapTextureManager.pack(15, 15), OverlayTexture.DEFAULT_UV,
                     ColorHelper.Argb.withAlpha(255 - (38 * i2), 0xFFFFFF)
             );
 

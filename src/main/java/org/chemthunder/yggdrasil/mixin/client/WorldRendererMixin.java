@@ -3,10 +3,14 @@ package org.chemthunder.yggdrasil.mixin.client;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.client.render.*;
+import net.minecraft.client.world.ClientWorld;
 import org.chemthunder.yggdrasil.core.YggdrasilClient;
+import org.chemthunder.yggdrasil.core.cca.world.SaplingComponent;
 import org.chemthunder.yggdrasil.core.client.render.YggdrasilRenderer;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -18,6 +22,8 @@ import java.util.Set;
  */
 @Mixin(WorldRenderer.class)
 public abstract class WorldRendererMixin {
+    @Shadow private @Nullable ClientWorld world;
+
     @ModifyExpressionValue(
             method = "render",
             at = @At(
@@ -26,8 +32,12 @@ public abstract class WorldRendererMixin {
             )
     )
     private Set<BlockEntity> yggdrasil$renderYggdrasilEverywhere(Set<BlockEntity> original) {
-        if (!YggdrasilClient.blockEntities.isEmpty()) {
-            original.addAll(YggdrasilClient.blockEntities);
+        if (!YggdrasilClient.blockEntities.isEmpty() && YggdrasilClient.cachedTime <= 0 && SaplingComponent.KEY.get(world).getPosition() != null) {
+            for (BlockEntity entity : YggdrasilClient.blockEntities) {
+                if (!world.isChunkLoaded(entity.getPos()) && entity.supports(world.getBlockState(entity.getPos()))) {
+                    original.add(entity);
+                }
+            }
         }
 
         return original;

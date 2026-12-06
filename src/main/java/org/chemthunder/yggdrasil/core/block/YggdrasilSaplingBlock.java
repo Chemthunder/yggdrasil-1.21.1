@@ -1,6 +1,7 @@
 package org.chemthunder.yggdrasil.core.block;
 
 import com.mojang.serialization.MapCodec;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityTicker;
@@ -9,6 +10,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.DyeColor;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.shape.VoxelShape;
@@ -18,6 +20,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldView;
 import org.chemthunder.yggdrasil.core.block.entity.YggdrasilSaplingBlockEntity;
 import org.chemthunder.yggdrasil.core.cca.world.SaplingComponent;
+import org.chemthunder.yggdrasil.core.networking.s2c.YggdrasilAnimationPayload;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -35,8 +38,15 @@ public class YggdrasilSaplingBlock extends BlockWithEntity implements Stainable 
         return CODEC;
     }
 
-    public boolean canPlaceAt(BlockState state, WorldView world, BlockPos pos) {
-        return world.getBlockState(pos.down()).isOf(Blocks.BEACON) && super.canPlaceAt(state, world, pos);
+    public boolean canPlaceAt(BlockState state, WorldView view, BlockPos pos) {
+        boolean canTry = false; // brb walking dog
+        if (view instanceof World world) {
+            if (SaplingComponent.KEY.get(world).getPosition() == null) {
+                canTry = true;
+            }
+        }
+
+        return canTry && view.getBlockState(pos.down()).isOf(Blocks.BEACON) && super.canPlaceAt(state, view, pos);
     }
 
     public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
@@ -73,11 +83,25 @@ public class YggdrasilSaplingBlock extends BlockWithEntity implements Stainable 
         if (world.getBlockEntity(pos) instanceof YggdrasilSaplingBlockEntity blockEntity) {
             blockEntity.setOwnerUuid(placer);
             SaplingComponent.KEY.maybeGet(world).ifPresent(c -> c.setPosition(pos));
+            if (world instanceof ServerWorld serverWorld) {
+                serverWorld.getPlayers().forEach(
+                        player -> ServerPlayNetworking.send(player,
+                                new YggdrasilAnimationPayload(YggdrasilAnimationPayload.BEGIN)
+                        )
+                );
+            }
         }
     }
 
     public void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved) {
         SaplingComponent.KEY.maybeGet(world).ifPresent(c -> c.setPosition(null));
+        if (world instanceof ServerWorld serverWorld) {
+            serverWorld.getPlayers().forEach(
+                    player -> ServerPlayNetworking.send(player,
+                            new YggdrasilAnimationPayload(YggdrasilAnimationPayload.BREAK)
+                    )
+            );
+        }
     }
 
     public DyeColor getColor() {

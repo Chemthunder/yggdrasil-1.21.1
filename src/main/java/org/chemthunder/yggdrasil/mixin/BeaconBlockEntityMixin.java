@@ -6,8 +6,10 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BeaconBlockEntity;
 import net.minecraft.util.DyeColor;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ColorHelper;
 import net.minecraft.world.World;
 import org.chemthunder.yggdrasil.core.block.entity.YggdrasilSaplingBlockEntity;
+import org.chemthunder.yggdrasil.core.cca.world.SaplingComponent;
 import org.chemthunder.yggdrasil.core.index.YggBlocks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -30,7 +32,8 @@ public abstract class BeaconBlockEntityMixin {
         BlockPos blockPos = YggdrasilSaplingBlockEntity.getBlockAbove(blockEntity);
         BlockState blockState = world.getBlockState(blockPos);
         if (blockState.isOf(YggBlocks.YGGDRASIL_SAPLING)) {
-            return 0xfad64a;
+            SaplingComponent component = SaplingComponent.KEY.get(world);
+            return ColorHelper.Argb.lerp((float) component.getAngeredTime() / component.getMaxAngerTime(), 0xfad64a, 0x7e101a);
         }
 
         return original.call(instance);
@@ -46,7 +49,7 @@ public abstract class BeaconBlockEntityMixin {
     private static void yggdrasil$beginStartAnimation(World world, BlockPos pos, BlockState state, BeaconBlockEntity blockEntity, CallbackInfo ci) {
         BlockPos blockPos = YggdrasilSaplingBlockEntity.getBlockAbove(blockEntity);
         if (world.getBlockEntity(blockPos) instanceof YggdrasilSaplingBlockEntity saplingBlock) {
-            saplingBlock.setAnimationTicks(50);
+            //saplingBlock.setAnimationTicks(50);
         }
     }
 }

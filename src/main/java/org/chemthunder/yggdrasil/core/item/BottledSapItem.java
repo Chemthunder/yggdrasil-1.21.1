@@ -43,8 +43,8 @@ public class BottledSapItem extends Item implements ModelVaryingItem {
     public boolean onClicked(ItemStack stack, ItemStack otherStack, Slot slot, ClickType clickType, PlayerEntity player, StackReference cursorStackReference) {
         if (!stack.contains(YggComponentTypes.TOXICATION_EFFECT)) {
             if (clickType == ClickType.RIGHT) {
-                if (ToxicationEffectResourceReloadListener.findEffectFromItemStack(otherStack.getItem()) != null) {
-                    ToxicationEffect effect = ToxicationEffectResourceReloadListener.findEffectFromItemStack(otherStack.getItem());
+                ToxicationEffect effect = ToxicationEffectResourceReloadListener.findEffectFromItemStack(otherStack);
+                if (effect != null) {
                     otherStack.decrement(1);
 
                     stack.set(YggComponentTypes.TOXICATION_EFFECT, effect);

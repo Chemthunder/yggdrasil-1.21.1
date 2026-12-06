@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-28T21:20:30.0542966	Yggdrasil/Model Definitions
+// 1.21.1	2026-12-03T06:57:26.8799966	Yggdrasil/Model Definitions
 d2cf8cb4632b362cf39ed68cc48d15ecf5bbf286 assets\yggdrasil\models\block\yggdrasil_sapling.json
 207acd6a7c6696d9d143679522ec2a96a9f2c1d0 assets\yggdrasil\models\block\potted_yggdrasil_sapling.json
 5af6547c877a594e2d10d4fe4e6695c5d7b6f8f3 assets\yggdrasil\blockstates\potted_yggdrasil_sapling.json
@@ -7,5 +7,5 @@ d2cf8cb4632b362cf39ed68cc48d15ecf5bbf286 assets\yggdrasil\models\block\yggdrasil
 ecbe0502368ee186adb17f93d7755d3c68d583b8 assets\yggdrasil\blockstates\taproot.json
 4cea92574570acde9311ef26ebcea4bd8701b898 assets\yggdrasil\models\item\sap_mixture.json
 73cbbfa649589d9dd60c74a081d2f9a9727a7780 assets\yggdrasil\blockstates\yggdrasil_sapling.json
-b356b2fbb5b68bbe084d2172bf165718c9cbd6cf assets\yggdrasil\models\item\taproot.json
 e4fd9e016343fee6244b6bc3a6260426b4628f27 assets\yggdrasil\models\item\yggdrasil_sapling.json
+b356b2fbb5b68bbe084d2172bf165718c9cbd6cf assets\yggdrasil\models\item\taproot.json

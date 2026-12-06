@@ -54,14 +54,7 @@ public class ToxicationEffectResourceReloadListener implements SimpleSynchronous
 
     @Nullable
     public static ToxicationEffect findEffectFromItemStack(ItemStack stack) {
-        Item item = stack.getItem();
-
-        for (ToxicationEffect effect : collectEffects()) {
-            if (effect.source() == item) {
-                return effect;
-            }
-        }
-        return null;
+        return findEffectFromItemStack(stack.getItem());
     }
 
     @Nullable
@@ -71,6 +64,7 @@ public class ToxicationEffectResourceReloadListener implements SimpleSynchronous
                 return effect;
             }
         }
+
         return null;
     }
 }

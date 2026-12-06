@@ -4,5 +4,6 @@
   "block.yggdrasil.yggdrasil_sapling": "Yggdrasil Sapling",
   "item.yggdrasil.bottled_sap": "Bottled Sap",
   "item.yggdrasil.sylvaticus": "Sylvaticus",
-  "itemGroup.yggdrasil": "Yggdrasil"
+  "itemGroup.yggdrasil": "Yggdrasil",
+  "tooltip.yggdrasil.hopeful": "You are §lhopeful§r of the future."
 }

@@ -1,0 +1,7 @@
+{
+    "parent": "item/crossbow",
+    "textures": {
+        "layer0": "minecraft:item/crossbow_pulling_2",
+        "layer1": "yggdrasil:item/hope_overlay"
+    }
+}

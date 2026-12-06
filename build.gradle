@@ -87,7 +87,7 @@ dependencies {
     modImplementation include("org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}")
     modImplementation include("org.ladysnake.cardinal-components-api:cardinal-components-world:${project.cca_version}")
 
-    //modCompileOnly files("libs/collision-point-8.5.jar")
+    modCompileOnly files("libs/collision-point-8.7.jar")
 
     // dependencies
     include(implementation(annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-fabric:${project.mixinsquared_version}")))
