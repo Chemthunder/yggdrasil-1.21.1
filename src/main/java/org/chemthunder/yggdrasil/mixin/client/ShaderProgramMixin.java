@@ -5,7 +5,6 @@ import net.minecraft.client.gl.ShaderProgram;
 import net.minecraft.client.render.VertexFormat;
 import net.minecraft.client.util.Window;
 import net.minecraft.resource.ResourceFactory;
-import org.chemthunder.yggdrasil.core.YggdrasilClient;
 import org.chemthunder.yggdrasil.core.util.interfaces.YggUniformsAccessor;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
@@ -44,9 +43,9 @@ public abstract class ShaderProgramMixin implements YggUniformsAccessor {
         //    yggdrasil$worldBoxPosition.set(YggdrasilClient.getBoxPos());
         //}
 
-        if (yggdrasil$worldBoxRadius != null) {
-            yggdrasil$worldBoxRadius.set(YggdrasilClient.getBoxRadius());
-        }
+        //if (yggdrasil$worldBoxRadius != null) {
+        //    yggdrasil$worldBoxRadius.set(YggdrasilClient.getBoxRadius());
+        //}
     }
 
     @Override

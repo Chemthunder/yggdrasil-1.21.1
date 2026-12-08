@@ -30,7 +30,7 @@ public class YggdrasilBypassCommand {
         );
 
         dispatcher.register(literal("ygg:radius").requires(source -> source.hasPermissionLevel(2))
-                .then(argument("value", FloatArgumentType.floatArg(1.0F))
+                .then(argument("value", FloatArgumentType.floatArg(0.0F))
                         .executes(context -> {
                             float value = FloatArgumentType.getFloat(context, "value");
                             SaplingComponent.KEY.get(context.getSource().getWorld()).setRadius(value);

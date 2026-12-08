@@ -85,8 +85,8 @@ public class YggdrasilRenderer {
 
             Nitro.texCube(
                     matrices, buffer,
-                    center.x, center.y, center.z,
-                    ((float) box.getAverageSideLength() / 2.0F) - 0.5F,
+                    center.x - 0.5, center.y - 0.5, center.z - 0.5,
+                    ((float) box.getAverageSideLength() / 2.0F) - 0.001F,
                     new Vec2f(YggdrasilClient.GLOBAL_AGE / 700.0F, 0.0F), Math.round(box.getAverageSideLength()),
                     color
             );
@@ -94,7 +94,9 @@ public class YggdrasilRenderer {
     }
 
     public static void renderRings(float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers) {
-        Vector3f pos = YggdrasilClient.getBoxPos();
+        if (YggdrasilClient.saplingComponent == null) return;
+
+        Vector3f pos = YggdrasilClient.saplingComponent.getPosition().toCenterPos().toVector3f();
         if (pos == null) return;
 
         matrices.translate(pos.x - 0.5, pos.y - 0.5, pos.z - 0.5);

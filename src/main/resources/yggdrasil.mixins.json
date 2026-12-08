@@ -11,6 +11,7 @@
         "MobEntityMixin",
         "access.BeaconBlockEntityAccessor",
         "compat.collisionpoint.CrossbowItemMixin",
+        "compat.collisionpoint.HeavenLaserBeamServerEventMixin",
         "compat.sodium.CloudRendererMixin"
     ],
     "client": [
